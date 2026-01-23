@@ -48,6 +48,7 @@ fn mgr() -> Composer<ComposerGet, ComposerSet> {
 			b"sort_reverse" => lua.to_value_with(&m.sort_reverse, SER_OPT)?,
 			b"sort_dir_first" => lua.to_value_with(&m.sort_dir_first, SER_OPT)?,
 			b"sort_translit" => lua.to_value_with(&m.sort_translit, SER_OPT)?,
+			b"sort_no_follow" => lua.to_value_with(&m.sort_no_follow, SER_OPT)?,
 
 			b"linemode" => lua.to_value_with(&m.linemode, SER_OPT)?,
 			b"show_hidden" => lua.to_value_with(&m.show_hidden, SER_OPT)?,

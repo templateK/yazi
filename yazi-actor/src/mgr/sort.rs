@@ -24,6 +24,7 @@ impl Actor for Sort {
 		pref.sort_translit = opt.translit.unwrap_or(pref.sort_translit);
 
 		let sorter = FilesSorter::from(&*pref);
+		let no_follow = opt.no_follow.unwrap_or(pref.sort_no_follow);
 		let hovered = cx.hovered().map(|f| f.urn().to_owned());
 		let apply = |f: &mut Folder| {
 			if f.stage == FolderStage::Loading {
@@ -39,7 +40,9 @@ impl Actor for Sort {
 		if let (a, Some(b)) = (apply(cx.current_mut()), cx.parent_mut().map(apply))
 			&& (a | b)
 		{
-			act!(mgr:hover, cx)?;
+			if !no_follow {
+				act!(mgr:hover, cx)?;
+			}
 			act!(mgr:update_paged, cx)?;
 			cx.tasks.prework_sorted(&cx.mgr.tabs[cx.tab].current.files);
 		}

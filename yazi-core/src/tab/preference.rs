@@ -9,6 +9,7 @@ pub struct Preference {
 	pub sort_reverse:   bool,
 	pub sort_dir_first: bool,
 	pub sort_translit:  bool,
+	pub sort_no_follow:  bool,
 
 	// Display
 	pub linemode:    String,
@@ -24,6 +25,7 @@ impl Default for Preference {
 			sort_reverse:   YAZI.mgr.sort_reverse.get(),
 			sort_dir_first: YAZI.mgr.sort_dir_first.get(),
 			sort_translit:  YAZI.mgr.sort_translit.get(),
+			sort_no_follow: YAZI.mgr.sort_no_follow.get(),
 
 			// Display
 			linemode:    YAZI.mgr.linemode.clone(),
